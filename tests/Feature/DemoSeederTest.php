@@ -28,6 +28,18 @@ it('gives a fresh account upcoming events of others to sign up for, once', funct
         ->and($tester->canOrganizeEvents())->toBeFalse();
 });
 
+it('adds upcoming events again once the earlier demo events have passed', function (): void {
+    Game::factory()->create();
+    $this->seed(DemoSeeder::class);
+
+    $this->travel(60)->days();
+    $this->seed(DemoSeeder::class);
+
+    expect(Event::query()->upcoming()->count())->toBe(6)
+        ->and(Event::query()->count())->toBe(12)
+        ->and(User::query()->count())->toBe(3);
+});
+
 it('adds no events while there are no catalog games', function (): void {
     $this->seed(DemoSeeder::class);
 

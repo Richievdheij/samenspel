@@ -19,7 +19,8 @@ use Illuminate\Database\Seeder;
  * Not part of DatabaseSeeder, which seeds no games or events on purpose. Run it
  * yourself with `php artisan db:seed --class=DemoSeeder`. Games only come from the
  * IGDB catalog, so it uses the games an admin has already added through Spellen
- * beheren. Running it again adds nothing.
+ * beheren. Running it again only adds the events that are no longer upcoming, so
+ * an old demo database gets new ones and keeps the past ones.
  */
 final class DemoSeeder extends Seeder
 {
@@ -66,7 +67,7 @@ final class DemoSeeder extends Seeder
 
         foreach (self::EVENTS as $index => $details) {
             $organiser = $organisers[intdiv($index, 2)];
-            if ($organiser->organizedEvents()->where('title', $details['title'])->exists()) {
+            if ($organiser->organizedEvents()->upcoming()->where('title', $details['title'])->exists()) {
                 continue;
             }
 

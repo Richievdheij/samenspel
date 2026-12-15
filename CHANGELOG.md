@@ -9,6 +9,11 @@ al bestond, **Opgelost** voor bugfixes en **Verwijderd** voor wat eruit gaat.
 
 ## [Unreleased]
 
+### Opgelost
+
+- `DemoSeeder` zet weer komende events klaar als de vorige demo-events voorbij
+  zijn. Eerder sloeg hij ze over omdat de titel al bestond (US8).
+
 ### Verwijderd
 
 - De wekelijkse Dependabot-updates. Ze gaven elke week een pull request zonder dat
